@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShayariVerse 💖</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#000,#1a1a2e);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  min-height:100vh;
+  overflow:auto;
+}
+
+
+/* ===== RAIN ===== */
+.rain{
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+#category{
+background: #000;
+color: red;
+text-align: center;
+font-weight: bolder;
+}
+
+option{
+  background: rgb(0, 0, 0);
+  color: rgba(0, 148, 148, 0.767);
+font-weight: bolder;
+}
+
+
+.drop{
+  position:absolute;
+  bottom:100%;
+  width:2px;
+  height:15px;
+  background: linear-gradient(transparent, rgba(255,255,255,0.6));
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  to{ transform: translateY(100vh); }
+}
+
+/* ===== LIGHTNING ===== */
+.lightning{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:white;
+  opacity:0;
+  z-index:1;
+}
+
+.flash{
+  animation: flashAnim 0.3s ease;
+}
+
+@keyframes flashAnim{
+  0%{opacity:0;}
+  20%{opacity:0.9;}
+  100%{opacity:0;}
+}
+
+/* ===== APP ===== */
+.app{
+  position:relative;
+  z-index:2;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  padding:60px 0;
+}
+
+/* ===== UI ===== */
+h1{
+  color:#ff2e63;
+  text-shadow:0 0 15px #ff2e63;
+}
+
+select,button{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+}
+
+button{
+  background:#ff2e63;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px #ff2e63;
+}
+
+/* ===== CARD ===== */
+.card{
+  margin-top:20px;
+  padding:20px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  min-height:160px;
+  box-shadow:0 0 30px rgba(255,46,99,0.3);
+}
+
+#output{
+  line-height:1.8;
+  white-space:pre-line;
+  font-style: italic;
+  font-weight: bold;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="rain"></div>
+<div class="lightning"></div>
+
+<div class="app">
+  <h1>ShayariVerse 💖</h1>
+
+  <select id="category">
+    <option value="romantic">Romantic ❤️</option>
+    <option value="sad">Sad 🥀</option>
+    <option value="motivation">Motivation 🚀</option>
+  </select>
+
+  <button id="generateBtn">Generate ✨</button>
+
+  <div class="card">
+    <p id="output">Tap Generate 💫</p>
+  </div>
+</div>
+
+<script>
+
+/* ===== RAIN ===== */
+function createRain(){
+  const rain = document.querySelector(".rain");
+  for(let i=0;i<100;i++){
+    const d=document.createElement("div");
+    d.className="drop";
+    d.style.left=Math.random()*100+"vw";
+    d.style.animationDuration=(Math.random()+0.5)+"s";
+    d.style.opacity=Math.random();
+    rain.appendChild(d);
+  }
+}
+createRain();
+
+/* ===== LIGHTNING ===== */
+function flash(){
+  const l=document.querySelector(".lightning");
+  l.classList.add("flash");
+  setTimeout(()=>l.classList.remove("flash"),300);
+}
+setInterval(()=>{
+  if(Math.random()>0.75) flash();
+},3000);
+
+/* ===== SHAYARI DATA ===== */
+const data = {
+    "romantic": [
+        "Teri muskurahat se roshan hai meri duniya,\nTeri baaton me chhupi hai ek alag si duniya,\nHar pal tu mere khayalon me rehta hai,\nJaise chand raat me khud ko kehta hai ❤️",
+        "Tere bina adhoori si lagti hai zindagi meri,\nJaise bina saanson ke ruk jaaye har khushi meri,\nTu paas ho to har dard bhi halka lagta hai,\nTere saath hi toh poora hota safar mera 💖",
+        "Teri aankhon me jo gehraayi hai,\nUsme hi meri saari sachchai hai,\nMain kho jaata hoon un lamhon me,\nJahan sirf tu aur meri tanhaayi hai 💞",
+        "Har khwab me sirf tera hi chehra aata hai,\nDil tujhe har pal aur kareeb laata hai,\nNa jaane kya rishta hai tujhse mera,\nJo har dua me tera naam hi aata hai 🌹",
+        "Teri awaaz me jo sukoon milta hai,\nWo kisi aur me kahan milta hai,\nDil bas tujhe hi chahne laga hai,\nAur ye pyaar har din badhta hai 💘",
+        "Teri baatein jaise geet ban jaati hain,\nMeri raaton ko rangeen bana jaati hain,\nTu paas ho ya door ho mujhse,\nTeri yaadein har pal saath nibhati hain ❤️",
+        "Tere saath waqt ruk sa jaata hai,\nHar pal ek sapna sa lagta hai,\nNa chahoon kuch aur zindagi me,\nBas tera saath hi kaafi lagta hai 💫",
+        "Teri hansi me chhupa hai mera jahaan,\nTeri khushi hi meri pehchaan,\nTu saath ho to sab kuch hai,\nWarna ye dil hai bilkul anjaan 💕",
+        "Dil ki dhadkan me bas gaya hai tu,\nMeri har khushi ka sabab hai tu,\nAb kya kahoon is pyaar ke baare me,\nMeri zindagi ka matlab hai tu ❤️",
+        "Tere saath har lamha khaas lagta hai,\nTera pyaar hi sabse paas lagta hai,\nZindagi me aur kya chahiye mujhe,\nJab tu hi mera ehsaas lagta hai 🌸"
+    ],
+    "sad": [
+        "Dil toot kar bhi awaaz nahi karta,\nDard chhupa kar koi sawaal nahi karta,\nLog kehte hain bhool jao use,\nPar dil hai jo kabhi ye kaam nahi karta 🥀",
+        "Raat bhar jaagta hoon teri yaadon me,\nKhoya rehta hoon apni hi baaton me,\nTu toh chali gayi door mujhse,\nPar main ab bhi jeeta hoon tere khayalon me 💔",
+        "Khush rehne ki wajah kho di maine,\nApni hi duniya tod di maine,\nSab kuch tha mere paas ek waqt,\nPhir bhi sab kuch khona seekh liya maine 😞",
+        "Aankhon me aansu rukte nahi,\nDil ke zakhm chhupte nahi,\nTu chala gaya itna door,\nKi ab khwab bhi sach lagte nahi 😢",
+        "Teri yaadon ka bojh utha raha hoon,\nKhud ko har din mita raha hoon,\nNa jaane kab milegi sukoon ki neend,\nMain toh bas jeene ka natak kar raha hoon 🖤",
+        "Jo kabhi apna tha ab ajnabi lagta hai,\nDil ka har kone ab khali lagta hai,\nZindagi se ab koi umeed nahi,\nHar pal bas ek sawal lagta hai 💭",
+        "Chup rehkar bhi sab keh diya maine,\nApne dard ko yun hi seh liya maine,\nKoi samajh nahi paya kabhi mujhe,\nIsliye khud ko hi kho diya maine 🥀",
+        "Mohabbat me jo dard mila hai,\nWo har khushi se bada mila hai,\nSocha tha saath rahega tu,\nPar bas ek yaad ban kar reh gaya hai 💔",
+        "Dil ko samjhaya hazaar baar maine,\nPar ye maanta hi nahi kisi ki baat,\nTeri yaadon me hi jeeta hai ab,\nJaise ruk gayi ho meri har ek raat 😭",
+        "Sab kuch hote hue bhi akela hoon,\nApni hi duniya me khoya hoon,\nTu nahi hai saath mere,\nIsliye har pal me roya hoon 🥀"
+    ],
+    "motivation": [
+        "Gir kar uthna hi asli jeet hai,\nHaar ke baad hi milti preet hai,\nJo ruk gaya wo haar gaya,\nJo ladta raha wahi to jeet hai 🚀",
+        "Sapne unke sach hote hain,\nJo mehnat se darte nahi,\nRaaste mushkil ho chahe,\nPar wo kabhi rukte nahi 💪",
+        "Andhera kitna bhi gehra ho,\nSubah zaroor aati hai,\nJo khud pe yakeen rakhta hai,\nUski duniya chamak jaati hai ✨",
+        "Koshish karne walon ki kabhi haar nahi hoti,\nMehnat karne walon ki kabhi haar nahi hoti,\nJo ruk jaaye wo haar jaata hai,\nJo ladta rahe uski jeet pakki hoti hai 🔥",
+        "Zindagi ek imtihaan hai,\nHar din ek naya armaan hai,\nJo ladta hai wo jeeta hai,\nYahi toh asli pehchaan hai 💯",
+        "Himmat rakho dil me apne,\nRaaste khud ban jaayenge,\nAaj mushkil hai jo pal,\nKal wo yaad ban jaayenge ⚡",
+        "Sapno ko haqeeqat banana hai,\nToh khud ko badalna hoga,\nAaj jo soch rahe ho tum,\nKal use sach karna hoga 🚀",
+        "Jo mehnat karta hai wo kabhi nahi haarta,\nJo sapne dekhta hai wo kabhi nahi rukta,\nDuniya chahe roke kitna bhi,\nSachha junoon kabhi nahi jhukta 💪",
+        "Aaj ka dard kal ki taqat hai,\nHar mushkil ek nayi raahat hai,\nJo ladta hai wo jeeta hai,\nYahi zindagi ki sachai hai 🔥",
+        "Khud par bharosa rakho,\nHar mushkil aasaan ho jayegi,\nJo aaj lag rahi hai door,\nKal wo tumhari pehchaan ho jayegi 🌟"
+    ]
+}
+
+/* ===== TYPEWRITER ===== */
+let typing=false;
+let lastText="";
+
+function typeEffect(text){
+  if(typing) return;
+  typing=true;
+
+  const out=document.getElementById("output");
+  out.innerHTML="";
+  let i=0;
+
+  function type(){
+    if(i<text.length){
+      out.innerHTML += text[i]==="\n"?"<br>":text[i];
+      i++;
+      setTimeout(type,18);
+    } else {
+      typing=false;
+      lastText=text;
+    }
+  }
+  type();
+}
+
+/* ===== GENERATE ===== */
+function generate(){
+  const cat=document.getElementById("category").value;
+  const arr=data[cat];
+  const out=document.getElementById("output");
+
+  if(!arr || arr.length===0){
+    out.innerText="No shayari 😢";
+    return;
+  }
+
+  let text;
+  do{
+    text=arr[Math.floor(Math.random()*arr.length)];
+  } while(text===lastText && arr.length>1);
+
+  typeEffect(text);
+}
+
+/* ===== BUTTON BIND ===== */
+document.getElementById("generateBtn").addEventListener("click", generate);
+
+</script>
+
+</body>
+</html>
